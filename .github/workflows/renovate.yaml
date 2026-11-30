@@ -1,0 +1,31 @@
+name: Renovate
+
+on:
+  schedule:
+    # Mondays 06:00 America/Los_Angeles (14:00 UTC); the config's
+    # "before 11am on monday" window absorbs GitHub cron start-time drift.
+    - cron: 0 14 * * 1
+  workflow_dispatch: {}
+
+permissions:
+  # Renovate acts through RENOVATE_TOKEN, not the workflow token; this job
+  # performs no GITHUB_TOKEN writes, so keep the read-only grant.
+  contents: read
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Renovate
+        uses: renovatebot/github-action@6ade2f452bcca36cb9f578a9ca21cb1f16894fa5
+        with:
+          token: ${{ secrets.RENOVATE_TOKEN }}
+        env:
+          # The action does not target a repository on its own; Renovate
+          # clones this repo and discovers .github/renovate.json5.
+          RENOVATE_REPOSITORIES: ${{ github.repository }}
+          # "onboarding" is a global-only Renovate option and may not live in
+          # the repository config file (renovate-config-validator rejects it).
+          # The config lands reviewed via the issue that added it, so no
+          # "Configure Renovate" onboarding PR is wanted.
+          RENOVATE_ONBOARDING: "false"
