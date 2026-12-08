@@ -1,70 +1,63 @@
 {
-  // https://docs.renovatebot.com/configuration-options/
-  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
-
-  extends: ["config:recommended"],
-
-  // Weekly update window: Monday mornings, Pacific time. The workflow cron
-  // starts Renovate at 06:00 local; the wide window absorbs GitHub cron's
-  // start-time drift.
-  timezone: "America/Los_Angeles",
-  schedule: ["before 11am on monday"],
-
-  // Supply-chain cool-down: a release younger than 7 days gets no branch and
-  // no PR. With the default internalChecksFilter "strict" and
-  // minimumReleaseAgeBehaviour "timestamp-required", a release whose age the
-  // registry cannot prove stays pending — fail closed. Renovate >= 44.3.1
-  // applies the cool-down to digest updates too (CVE-2026-88884); the pinned
-  // action ships Renovate 45.x.
-  minimumReleaseAge: "7 days",
-
-  // The workflow runs once a week, so Renovate's default 2 PRs/hour would
-  // defer most updates to the next week. Create everything the window allows.
+  $schema: 'https://docs.renovatebot.com/renovate-schema.json',
+  extends: [
+    'config:recommended',
+  ],
+  timezone: 'America/Los_Angeles',
+  schedule: [
+    'before 11am on monday',
+  ],
+  minimumReleaseAge: '7 days',
   prHourlyLimit: 0,
-
-  // Held-back ("cooling") updates are listed on the dashboard issue instead
-  // of passing silently.
-  dependencyDashboard: true,
-
-  // AGENTS.md: dependency changes need explicit human approval. Renovate
-  // only opens PRs; CI and the supply-chain workflow (cargo-deny) review
-  // them, a human merges.
+  dependencyDashboard: {
+    enabled: true,
+  },
   automerge: false,
-
-  // Plan artifacts and scratch dirs are none of Renovate's business.
-  ignorePaths: [".agents/**"],
-
-  // Refresh Cargo.lock against the committed manifests weekly; CI runs
-  // --locked, so the lockfile may never drift.
+  ignorePaths: [
+    '.agents/**',
+  ],
   lockFileMaintenance: {
     enabled: true,
-    schedule: ["before 11am on monday"],
+    schedule: [
+      'before 11am on monday',
+    ],
   },
-
   packageRules: [
-    // Lockfile maintenance has no release timestamp; without this exemption
-    // the 7-day cool-down would hold it back forever.
     {
-      matchUpdateTypes: ["lockFileMaintenance"],
+      matchUpdateTypes: [
+        'lockFileMaintenance',
+      ],
       minimumReleaseAge: null,
     },
-
-    // Compatible bumps arrive as one PR per manager; majors stay separate
-    // (Renovate's default: one PR per dependency) for individual review.
     {
-      matchManagers: ["cargo"],
-      matchUpdateTypes: ["minor", "patch"],
-      groupName: "crate minor/patch updates",
+      matchManagers: [
+        'cargo',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      groupName: 'crate minor/patch updates',
     },
     {
-      matchManagers: ["github-actions"],
-      matchUpdateTypes: ["minor", "patch"],
-      groupName: "action minor/patch updates",
+      matchManagers: [
+        'github-actions',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      groupName: 'action minor/patch updates',
     },
     {
-      matchManagers: ["docker-compose"],
-      matchUpdateTypes: ["minor", "patch"],
-      groupName: "compose image minor/patch updates",
+      matchManagers: [
+        'docker-compose',
+      ],
+      matchUpdateTypes: [
+        'minor',
+        'patch',
+      ],
+      groupName: 'compose image minor/patch updates',
     },
   ],
 }
