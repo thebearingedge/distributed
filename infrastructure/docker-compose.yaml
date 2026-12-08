@@ -95,7 +95,7 @@ services:
       timeout: 5s
 
   valkey:
-    image: docker.io/valkey/valkey:9.0.7-alpine3.24
+    image: docker.io/valkey/valkey:9.2.0-alpine3.24
     command: [valkey-server, --save, "", --appendonly, "no"]
     tmpfs: /data
     ports:
@@ -108,7 +108,7 @@ services:
       timeout: 5s
 
   opensearch:
-    image: docker.io/opensearchproject/opensearch:3.9.0
+    image: docker.io/opensearchproject/opensearch:3.10.1
     environment:
       discovery.type: single-node
       DISABLE_SECURITY_PLUGIN: "true"
@@ -129,7 +129,7 @@ services:
       timeout: 5s
 
   opensearch-dashboards:
-    image: docker.io/opensearchproject/opensearch-dashboards:3.9.0
+    image: docker.io/opensearchproject/opensearch-dashboards:3.10.0
     environment:
       OPENSEARCH_HOSTS: '["http://opensearch:9200"]'
       DISABLE_SECURITY_DASHBOARDS_PLUGIN: "true"
