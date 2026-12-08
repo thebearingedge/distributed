@@ -35,7 +35,7 @@ http = "1.5"
 http-body-util = "0.1.5"
 jiff = { version = "0.2.46", features = ["serde"] }
 jiff-sqlx = { version = "0.2.2", features = ["postgres"] }
-jsonschema = "0.58.6"
+jsonschema = "0.64.0"
 opentelemetry = "0.33.1"
 opentelemetry_sdk = { version = "0.33.1", features = ["rt-tokio"] }
 opentelemetry-otlp = { version = "0.33.1", features = [
